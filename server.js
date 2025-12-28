@@ -8,9 +8,19 @@ mongoose.connection.on('connected', ()=>{console.log('connected to DB')})
 // express
 const express =require('express');
 const app = express();
-// middleware
+
+// controllers
 const morgan = require('morgan')
+const petCtrl = require('./controllers/pets.js');
+
+// middleware
 app.use(morgan('dev'))
 app.use(express.json())
+
+// routes
+app.use('/pets',petCtrl)
+
+
+
 app.listen(3000,()=>{console.log("express is ready")})
 
