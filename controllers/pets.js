@@ -61,19 +61,17 @@ router.delete('/:id', async (req, res) => {
 
 router.put('/:id', async (req, res) => {
   try {
-
     const { id } = req.params;
-    const pet = await Pet.findByIdAndUpdate(id , req.body,{ new: true });
-
+    console.log(req.body)
+    const pet = await Pet.findByIdAndUpdate(id, req.body, { new: true });
     if (!pet) {
-      res.status(404).json({ error: 'Pet not Found' });
+      res.status(404).json({ error: 'Pet not found' });
     } else {
-
       res.status(200).json({ pet });
     }
   } catch (error) {
     console.log(error);
-    res.status(500).json({ error: 'failed to update pet' });
+    res.status(500).json({ error: 'Failed to update Pet' });
   }
 });
 
